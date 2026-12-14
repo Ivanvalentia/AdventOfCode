@@ -106,4 +106,11 @@ Punto resolver(int nLinea) {
 
 int main() {
     leerInput();
+
+    int lineaShovel = buscarLinea("SHOVEL");
+    Punto SHOVEL = resolver(lineaShovel);
+
+    cout << "SHOVEL: " << SHOVEL.x << "," << SHOVEL.y << endl;
+
+    return 0;
 }
