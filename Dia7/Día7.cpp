@@ -13,6 +13,7 @@ struct Tipo{
 string leerLinea(int nLinea) {
     string linea;
     int i = 1;
+
     while (getline(cin, linea)) {
         if (i == nLinea) {
             return linea;
@@ -22,9 +23,12 @@ string leerLinea(int nLinea) {
     }
 }
 
-string leerPalabra(int nLinea, int nPalbra) {
-    stringstream ss(linea);
+string leerPalabra(int nLinea, int nPalabra) {
+    string linea;
     string palabra;
+
+    linea = leerLinea(nLinea);
+    stringstream ss(linea);
 
     for (int i=0; i < nPalabra; i++){
         ss >> palabra;
@@ -33,8 +37,13 @@ string leerPalabra(int nLinea, int nPalbra) {
     return palabra;
 }
 
-Punto resolver(int nLinea = 0; int nPalabra = 0) {
+Punto resolver(int nLinea) {
     Tipo inst;
+
+    string Punto1, Punto2;
+    string PuntoComp;
+    int P1Linea = 0;
+    int P2Linea = 0;
 
     if (leerPalabra(nLinea, 2) == "at") {
         inst.tipo = 0;
@@ -45,11 +54,51 @@ Punto resolver(int nLinea = 0; int nPalabra = 0) {
     }
 
     if (leerPalabra(nLinea, 2) == "between") {
+        inst.tipo = 2;
+
+        P1Linea = 0;
+        P2Linea = 0;
+
+        Punto1 = leerPalabra(nLinea, 3);
+        Punto2 = leerPalabra(nLinea, 5);
+
+        while (true) {
+            PuntoComp = leerPalabra(P1Linea, 0);
+            if (PuntoComp == Punto1){
+                break;
+            }
+            P1Linea++;
+        }
+
+        while (true) {
+            PuntoComp = leerPalabra(P2Linea, 0);
+            if (PuntoComp == Punto2){
+                break;
+            }
+            P2Linea++;
+        }
+
+        inst.p = (resolver(P1Linea) + resolver(P2Linea))/2;
+
+        return inst.p;
 
     } else {
         inst.tipo = 1;
-        inst.p.x = stol(leerPalabra(nLinea, 2)) + resolver(nLinea++);
-        inst.p.y = stol(leerPalabra(nLinea, 3)) + resolver(nLinea++);
+
+        P1Linea = 0;
+
+        Punto1 = leerPalabra(nLinea, 5);
+
+        while (true) {
+            PuntoComp = leerPalabra(P1Linea, 0);
+            if (PuntoComp == Punto1){
+                break;
+            }
+            P1Linea++;
+        }
+
+        inst.p.x = stol(leerPalabra(nLinea, 2)) + resolver(P1Linea);
+        inst.p.y = stol(leerPalabra(nLinea, 3)) + resolver(P1Linea);
 
         return inst.p;
     }
