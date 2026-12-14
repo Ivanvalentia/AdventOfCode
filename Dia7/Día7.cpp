@@ -6,11 +6,6 @@ using namespace std;
 
 struct Punto{long x, y; };
 
-struct Tipo{
-    int tipo; //0 = absoluta, 1 = relativa y 2 = punto medio
-    Punto p;
-};
-
 vector<string> lineas;
 
 void leerInput() {
@@ -54,7 +49,7 @@ Punto leerPunto(const string& coordenadas) {
 }
 
 Punto resolver(int nLinea) {
-    Tipo inst;
+    Punto res;
 
     string Punto1, Punto2;
     string PuntoComp;
@@ -62,16 +57,12 @@ Punto resolver(int nLinea) {
     Punto Coordenadas1, Coordenadas2;
 
     if (leerPalabra(lineas[nLinea], 3) == "at") {
-        inst.tipo = 0;
-        
         Punto1 = leerPalabra(lineas[nLinea], 4);
-        inst.p = leerPunto(Punto1);
-        return inst.p;
+        res = leerPunto(Punto1);
+        return res;
     }
 
     if (leerPalabra(lineas[nLinea], 3) == "between") {
-        inst.tipo = 2;
-
         Punto1 = leerPalabra(lineas[nLinea], 4);
         Punto2 = leerPalabra(lineas[nLinea], 6);
 
@@ -81,14 +72,12 @@ Punto resolver(int nLinea) {
         Coordenadas1 = resolver(P1Linea);
         Coordenadas2 = resolver(P2Linea);
 
-        inst.p.x = (Coordenadas1.x + Coordenadas2.x)/2;
-        inst.p.y = (Coordenadas1.y + Coordenadas2.y)/2;
+        res.x = (Coordenadas1.x + Coordenadas2.x)/2;
+        res.y = (Coordenadas1.y + Coordenadas2.y)/2;
 
-        return inst.p;
+        return res;
 
     } else {
-        inst.tipo = 1;
-
         Punto1 = leerPalabra(lineas[nLinea], 3); //Coordenas que hay que sumar al vectot
         Punto2 = leerPalabra(lineas[nLinea], 5); //Nombre del vector
 
@@ -97,9 +86,9 @@ Punto resolver(int nLinea) {
         Coordenadas1 = leerPunto(Punto1);
         Coordenadas2 = resolver(P2Linea);
 
-        inst.p.x = Coordenadas1.x + Coordenadas2.x;
-        inst.p.y = Coordenadas1.y + Coordenadas2.y;
-        return inst.p;
+        res.x = Coordenadas1.x + Coordenadas2.x;
+        res.y = Coordenadas1.y + Coordenadas2.y;
+        return res;
     }
     
 }
@@ -108,8 +97,11 @@ int main() {
     leerInput();
 
     int lineaShovel = buscarLinea("SHOVEL");
-    Punto SHOVEL = resolver(lineaShovel);
+    if (lineaShovel == -1) {
+        cout << "No existe SHOVEL en el input" << endl;
+    }
 
+    Punto SHOVEL = resolver(lineaShovel);
     cout << "SHOVEL: " << SHOVEL.x << "," << SHOVEL.y << endl;
 
     return 0;
