@@ -2,13 +2,14 @@
 #include <sstream>
 #include <string>
 #include <vector>
+#include <set>
 using namespace std;
 
 vector<string> botones;
-vector<int> soluciones;
-vector<int> solucion1;
-vector<int> solucion2;
-vector<int> solucion3;
+set<int> soluciones;
+set<int> solucion1;
+set<int> solucion2;
+set<int> solucion3;
 
 void leerBoton() {
     string boton;
@@ -34,26 +35,15 @@ int pBoton(int valor, const string& boton) {
     }
 
     if (boton == "[oct]") {
-        while (valor > 8) {
-            valor = valor / 8;
+        int pos = 1;
+
+        while (valor > 0) {
             residuo = valor % 8;
-
-            aux = residuo;
-            while (aux > 0) {
-                residuo = residuo *10;
-                aux = aux /10;
-            }
-
-            resultado = resultado + residuo;
+            resultado = resultado + residuo * pos;
+            pos = pos * 10;
+            valor = valor / 8;
         }
 
-        aux = resultado;
-        while (aux > 0) {
-            valor = valor *10;
-            aux = aux /10;
-        }
-
-        resultado = resultado + valor;
         return resultado;
     }
 
@@ -101,12 +91,12 @@ int pBoton(int valor, const string& boton) {
     }
 }
 
-vector<int> vSolucion(vector<int> vEntrada = {0}) {
-    vector<int> vSalida;
+set<int> vSolucion(set<int> vEntrada = {0}) {
+    set<int> vSalida;
 
-    for (int i = 0; i < (int)vEntrada.size(); i++) {
+    for (int valor : vEntrada) {
         for (int j = 0; j < (int)botones.size(); j++) {
-           vSalida.push_back(pBoton(vEntrada[i], botones[j]));
+           vSalida.insert(pBoton(valor, botones[j]));
         }
     }
 
@@ -115,12 +105,23 @@ vector<int> vSolucion(vector<int> vEntrada = {0}) {
 
 
 int main() {
-    cout << pBoton(26, "[bksp]") << endl;   // 2
-    cout << pBoton(118, "[/7]") << endl;    // 16
-    cout << pBoton(123, "[*11]") << endl;   // 1353
-    cout << pBoton(123, "[oct]") << endl;   // 173
-    cout << pBoton(101, "[1->8]") << endl;  // 808
-    cout << pBoton(0, "[3]") << endl;       // 3
-    cout << pBoton(3, "[3]") << endl;       // 33
-    cout << pBoton(0, "[*11]") << endl;     // 0
+    leerBoton();
+
+    solucion1 = vSolucion();
+    solucion2 = vSolucion(solucion1);
+    solucion3 = vSolucion(solucion2);
+
+    soluciones.insert(0);
+    soluciones.insert(solucion1.begin(), solucion1.end());
+    soluciones.insert(solucion2.begin(), solucion2.end());
+    soluciones.insert(solucion3.begin(), solucion3.end());
+
+    int suma = 0;
+
+    for(int n : soluciones) {
+        suma = suma + n;
+    }
+
+    cout << "SUMA: " << suma << endl;
+    
 }
