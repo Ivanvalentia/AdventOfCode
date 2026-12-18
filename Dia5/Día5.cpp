@@ -22,82 +22,105 @@ void leerBoton() {
     }
 }
 
-vector<int> vSolucion(vector<int> vEntrada = {0}) {
-    vector<int> vSalida;
-    int resultado, residuo, aux;
-    string numero, nfuera, ndentro;
+int pBoton(int valor, const string& boton) {
+    int resultado = 0;
+    int aux, residuo, flecha;
+    string nDentro, nFuera, numero, nresul;
 
-    for (int i = 0; i < vEntrada.size(); i++) {
-        for (int j = 0; j < botones.size(); j++) {
-            if (botones[j] == "[bksp]") {
-                resultado = vEntrada[i] /10;
-                vSalida.push_back(resultado);
+
+    if (boton == "[bksp]") {
+        resultado = valor /10;
+        return resultado;
+    }
+
+    if (boton == "[oct]") {
+        while (valor > 8) {
+            valor = valor / 8;
+            residuo = valor % 8;
+
+            aux = residuo;
+            while (aux > 0) {
+                residuo = residuo *10;
+                aux = aux /10;
             }
 
-            else if (botones[j] == "[oct]") {
-                vSalida.push_back(0);
-                resultado = vEntrada[i];
+            resultado = resultado + residuo;
+        }
 
-                while (resultado < 8) {
-                    resultado = resultado / 8;
-                    residuo = resultado % 8;
+        aux = resultado;
+        while (aux > 0) {
+            valor = valor *10;
+            aux = aux /10;
+        }
 
-                    aux = vSalida[i];
-                    while (aux > 0) {
-                        residuo = residuo *10;
-                        aux = aux /10;
-                    }
+        resultado = resultado + valor;
+        return resultado;
+    }
 
-                    vSalida[i] = vSalida[i] + residuo;
-                }
+    if (boton.find("/") != string::npos) {
+        aux = stoi(boton.substr(2, boton.size() - 3));
+        resultado = valor /aux;
+        return resultado;
+    }
 
-                aux = vSalida[i];
-                while (aux > 0) {
-                    resultado = resultado *10;
-                    aux = aux /10;
-                }
+    if (boton.find("*") != string::npos) {
+        aux = stoi(boton.substr(2, boton.size() - 3));
+        resultado = valor *aux;
+        return resultado;
+    }
 
-                vSalida[i] = vSalida[i] + resultado;
-            }
-
-            else if (botones[j].find("/") != string::npos) {
-                aux = stoi(texto.substr(2, botones[j].size() - 3));
-                resultado = vEntrada[i] /aux;
-                vSalida.push_back(resultado);
-            }
-
-            else if (botones[j].find("*") != string::npos) {
-                aux = stoi(texto.substr(2, botones[j].size() - 3));
-                resultado = vEntrada[i] *aux;
-                vSalida.push_back(resultado);
-            }
-
-            else if (botones[j].find("-") != string::npos) {
-                ndentro = botones[j].substr(1, botones[j].find("-") - 1);
-                nfuera = botones[j].substr(botones[j].find(">") + 1, botones[j] - botones[j].find("-") - 3);
-                numero = to_string(vEntrada[i]);
+    if (boton.find("->") != string::npos) {
+        flecha = boton.find("->");
+        nDentro = boton.substr(1, flecha - 1);
+        nFuera = boton.substr(flecha + 2, boton.size() - flecha - 3);
+        numero = to_string(valor);
                 
-                for (int k = 0; k < numero.size(); k++) {
-                    if (numero[k] == nfuera) {
-                        numero[k] = ndentro;
-                    }
-                }
-                vSalida.push_back(stoi(numero));
-            }
-
-            else {
-                aux = botones[j];
-                resultado = stoi(botones[j].substr(1, botones[j].size() - 2));
-                residuo = vEntrada[i];
-
-                while (aux < 0) {
-                    residuo = residuo *10;
-                    aux = aux /10;
-                }
-
-                vSalida.push_back(residuo + resultado); 
+        for (int k = 0; k < (int)numero.size(); k++) {
+            if (numero[k] == nDentro[0]) {
+                nresul += nFuera;
+            } else {
+                nresul += numero[k];
             }
         }
+
+        resultado = stoi(nresul);
+        return resultado;
     }
+
+    else {
+        residuo = stoi(boton.substr(1, boton.size() - 2));
+        aux = residuo;
+
+        while (aux > 0) {
+            valor = valor *10;
+            aux = aux /10;
+        }
+
+        resultado = valor + residuo;
+        return resultado;
+    }
+}
+
+vector<int> vSolucion(vector<int> vEntrada = {0}) {
+    vector<int> vSalida;
+
+    for (int i = 0; i < (int)vEntrada.size(); i++) {
+        for (int j = 0; j < (int)botones.size(); j++) {
+           vSalida.push_back(pBoton(vEntrada[i], botones[j]));
+        }
+    }
+
     return vSalida;
+}
+
+
+int main() {
+    cout << pBoton(26, "[bksp]") << endl;   // 2
+    cout << pBoton(118, "[/7]") << endl;    // 16
+    cout << pBoton(123, "[*11]") << endl;   // 1353
+    cout << pBoton(123, "[oct]") << endl;   // 173
+    cout << pBoton(101, "[1->8]") << endl;  // 808
+    cout << pBoton(0, "[3]") << endl;       // 3
+    cout << pBoton(3, "[3]") << endl;       // 33
+    cout << pBoton(0, "[*11]") << endl;     // 0
 }
