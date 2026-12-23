@@ -1,3 +1,12 @@
+
+Se han utilizado 2 herramientas IA, Gemini y Claude.
+En este documento .txt explicamos para que se han utilizado.
+
+
+
+
+A continuación publicamos el informe del uso de Gemini creado por Gemini de nuestro uso para los códigos del Advent Of Code:
+
 TRANSPARENCIA EN EL USO DE INTELIGENCIA ARTIFICIAL GENERATIVA
 =============================================================
 
@@ -26,3 +35,12 @@ Prompts principales utilizados:
 
 Nota adicional:
 - El código final ha sido creado, revisado, reorganizado, compilado y probado localmente con el input correspondiente para cada reto por los integrantes del grupo antes de su subida al repositorio.
+
+
+
+
+
+
+
+
+
