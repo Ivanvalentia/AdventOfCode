@@ -1,5 +1,5 @@
 
-Se han utilizado 2 herramientas IA, Gemini y Claude.
+Se han utilizado 3 herramientas de IA: Gemini, Claude y GitHub Copilot.
 En este documento .txt explicamos para que se han utilizado.
 
 
@@ -39,6 +39,41 @@ Nota adicional:
 
 
 
+=============================================================
+
+Herramienta empleada:
+- Claude (Anthropic)
+
+Propósito del uso:
+1. Revisión del enfoque de los problemas del Advent of Code 2026:
+   - Valoración de qué problemas encajaban mejor con cada técnica o estructura de datos vista en la asignatura. A partir de ese análisis elegimos el Día 7 para árboles y recursión.
+2. Comprensión y verificación de conceptos:
+   - Uso de struct, lectura del input con getline/stringstream y con ifstream, y paso de argumentos por línea de comandos (argc y argv).
+3. Corrección y depuración del código:
+   - Revisión del código del Día 7 escrito por nosotros, indicando los errores de compilación y de lógica para que los corrigiéramos.
+   - Propuesta de cómo separar el código en ficheros y clases siguiendo el estilo de las prácticas.
+
+Prompts principales utilizados:
+1. "Tengo el siguiente código, sin generar código, ¿cómo mejoramos la estructura del programa?"
+2. "¿Como podemos plantear los struct del código y cómo se utilizan después?"
+3. "En leerInput, ¿cómo sabe qué archivo debe leer?"
+4. "He hecho este código, ¿qué es lo que está mal y hay que cambiar?"
+5. "¿Cómo se podría organizar el código en clases siguiendo la lógica de árbol que hemos visto en el curso?"
+6. "¿Cómo puedo llegar a ver en el main si me meten una ruta con el archivo o este se llama de otra manera?"
+
+Nota adicional:
+- La lógica de resolución del Día 7 la programamos nosotros. Todo el código entregado ha sido revisado, comentado, compilado y probado por los integrantes del grupo.
+
+
+
+
+=============================================================
+
+Herramienta empleada:
+- GitHub Copilot
+
+Propósito del uso:
+- Generación de algunos de los commits del repositorio.
 
 
 
