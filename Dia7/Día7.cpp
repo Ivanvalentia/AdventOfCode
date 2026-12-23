@@ -1,48 +1,49 @@
+
+// Advent of Code 2026 - Día 7
+
 #include <iostream>
+#include <fstream>
 #include <sstream>
 #include <string>
 #include <vector>
+#include "BSNode.h"
+#include "ArbolUbicaciones.h"
 using namespace std;
 
-struct Punto{long x, y; };
+vector<string> lineas;   // líneas del input
 
-template <typename T>
-class BSNode {
-    public:
-        T elem;
-        BSNode<T>* left;
-        BSNode<T>* right;
+// Lee el fichero y guarda cada línea en el vector lineas.
+bool leerInput(const string& ruta) {
+    ifstream archivo(ruta);
+    if (!archivo.is_open()) {
+        return false;
+    }
 
-        BSNode(T elem, BSNode<T>* left = nullptr, BSNode<T>* right = nullptr) {
-            this->elem = elem;
-            this->left = left;
-            this->right = right;
-        }
-};
-
-vector<string> lineas;
-
-void leerInput() {
     string linea;
-
-    while (getline(cin, linea)) {
-        if(!linea.empty()) {
+    while (getline(archivo, linea)) {
+        if (!linea.empty() && linea.back() == '\r') {
+            linea.pop_back();
+        }
+        if (!linea.empty()) {
             lineas.push_back(linea);
         }
     }
+    return true;
 }
 
+// Devuelve la palabra en el posición nPalabra de una línea.
 string leerPalabra(const string& linea, int nPalabra) {
     string palabra;
     stringstream ss(linea);
 
-    for (int i=0; i < nPalabra; i++){
+    for (int i = 0; i < nPalabra; i++) {
         ss >> palabra;
     }
 
     return palabra;
 }
 
+// Devuelve el número de la línea que empieza por "nombre", si no encuentra nada devuelve -1.
 int buscarLinea(const string& nombre) {
     for (int i = 0; i < (int)lineas.size(); i++) {
         if (leerPalabra(lineas[i], 1) == nombre) {
@@ -52,6 +53,7 @@ int buscarLinea(const string& nombre) {
     return -1;
 }
 
+// Convierte el texto de coordenas en un Punto.
 Punto leerPunto(const string& coordenadas) {
     int coma = (int)coordenadas.find(',');
     Punto p;
@@ -62,66 +64,63 @@ Punto leerPunto(const string& coordenadas) {
     return p;
 }
 
-BSNode<Punto>* resolver(int nLinea) {
-    Punto res;
-
+// Construye el subárbol de la ubicación definida en la línea
+BSNode<Ubicacion>* construir(int nLinea) {
+    Ubicacion u;
     string Punto1, Punto2;
-    string PuntoComp;
     int P1Linea, P2Linea;
-    Punto Coordenadas1, Coordenadas2;
-    BSNode<Punto> *Nodo1, *Nodo2;
+
+    if (nLinea == -1) {
+        throw runtime_error("Una ubicacion necesaria no esta definida en el input");
+    }
+
+    u.nombre = leerPalabra(lineas[nLinea], 1);
 
     if (leerPalabra(lineas[nLinea], 3) == "at") {
-        Punto1 = leerPalabra(lineas[nLinea], 4);
-        res = leerPunto(Punto1);
-        return new BSNode<Punto>(res);
+        // Caso base
+        Punto1 = leerPalabra(lineas[nLinea], 4);     // coordenadas
+        u.tipo = 0;
+        u.p = leerPunto(Punto1);
+        return new BSNode<Ubicacion>(u);
     }
 
     if (leerPalabra(lineas[nLinea], 3) == "between") {
-        Punto1 = leerPalabra(lineas[nLinea], 4);
-        Punto2 = leerPalabra(lineas[nLinea], 6);
+        // Punto medio -> uno por extremo.
+        Punto1 = leerPalabra(lineas[nLinea], 4);     // primer extremo
+        Punto2 = leerPalabra(lineas[nLinea], 6);     // segundo extremo
 
         P1Linea = buscarLinea(Punto1);
         P2Linea = buscarLinea(Punto2);
 
-        Nodo1 = resolver(P1Linea);
-        Nodo2 = resolver(P2Linea);
-
-        Coordenadas1 = Nodo1->elem;
-        Coordenadas2 = Nodo2->elem;
-
-        res.x = (Coordenadas1.x + Coordenadas2.x)/2;
-        res.y = (Coordenadas1.y + Coordenadas2.y)/2;
-
-        return new BSNode<Punto>(res, Nodo1, Nodo2);
+        u.tipo = 2;
+        u.p = {0, 0};
+        return new BSNode<Ubicacion>(u, construir(P1Linea), construir(P2Linea));
 
     } else {
-        Punto1 = leerPalabra(lineas[nLinea], 3); //Coordenas que hay que sumar al vector
-        Punto2 = leerPalabra(lineas[nLinea], 5); //Nombre del vector
+        // Relativa -> un hijo
+        Punto1 = leerPalabra(lineas[nLinea], 3);     // desplazamiento
+        Punto2 = leerPalabra(lineas[nLinea], 5);     // origen
 
         P2Linea = buscarLinea(Punto2);
 
-        Coordenadas1 = leerPunto(Punto1);
-        Nodo1 = resolver(P2Linea);
-        Coordenadas2 = Nodo1->elem;
-
-        res.x = Coordenadas1.x + Coordenadas2.x;
-        res.y = Coordenadas1.y + Coordenadas2.y;
-        return new BSNode<Punto>(res, Nodo1);
-    }
-    
-}
-
-void borrar(BSNode<Punto>* n) {
-    if (n != nullptr) {
-        borrar(n->left);
-        borrar(n->right);
-        delete n;
+        u.tipo = 1;
+        u.p = leerPunto(Punto1);
+        return new BSNode<Ubicacion>(u, construir(P2Linea));
     }
 }
 
-int main() {
-    leerInput();
+int main(int argc, char* argv[]) {
+    string ruta = "input.txt";     // fichero por defecto
+
+    // Ruta indicada en la línea de comandos.
+    if (argc > 1) {
+        ruta = argv[1];
+    }
+
+    if (!leerInput(ruta)) {
+        cout << "Error: no se pudo abrir " << ruta << endl;
+        return 1;
+    }
 
     int lineaShovel = buscarLinea("SHOVEL");
     if (lineaShovel == -1) {
@@ -129,10 +128,12 @@ int main() {
         return 1;
     }
 
-    BSNode<Punto>* raiz = resolver(lineaShovel);
-    Punto SHOVEL = raiz->elem;
+    // Se construye el árbol con SHOVEL como raíz.
+    ArbolUbicaciones arbol(construir(lineaShovel));
+    Punto SHOVEL = arbol.resolver();
+
+    cout << "Nodos del arbol: " << arbol.size() << endl;
     cout << "SHOVEL: " << SHOVEL.x << "," << SHOVEL.y << endl;
 
-    borrar(raiz);
     return 0;
 }
