@@ -1,9 +1,9 @@
 ============================================================================
-ADVENT OF CODE 2026 - ENTREGA 1/2
+ADVENT OF CODE 2026 - ENTREGA 2/2
 DECLARACIÓN DE AUTORÍA Y USO DE INTELIGENCIA ARTIFICIAL 
 ============================================================================ 
 
-Grupo / Integrantes: [Jorge, Paredes Cañadas][Ivan, Garcia Ramos]
+Grupo / Integrantes: [Jorge, Paredes Cañadas][Iván, García Ramos]
 
 ¿SE HA UTILIZADO IA EN ESTA ENTREGA? (Marcar una opción): 
 [ ] NO se ha utilizado ninguna herramienta de IA. 
@@ -16,6 +16,10 @@ EN CASO AFIRMATIVO:
 - Uso principal: (ej. solución de errores de sintaxis, dudas de estructuras, 
   planteamiento de la solución, generación de código...) 
 	Dudas de estructuras y ayuda en el planteamiento.
+
+	
+
+	
  
 Declaración (marca la casilla)
 [X] Confirmamos que el código compila sin errores y hemos leído y respetamos 
