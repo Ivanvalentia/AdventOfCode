@@ -20,9 +20,8 @@
     (Este código es automático y solo requiere del archivo input.txt en la misma carpeta que el .cpp) 
 ---
 
-### Día 7
-    Se ha realizado el Día 7 mendiante la técnica de Árboles. Se necesita meter en el input el archivo .txt con el puzzle.
-    Se ha realizado el Día 7 mendiante la técnica de Árboles.
+### Día 7: Lava Flows
+    Se ha realizado el Día 7 parte 1 mediante la técnica de Árboles.
 
     Dentro de la carpeta Dia7 nos podemos encontrar con tres ficheros:
         BSNode.h - Node del árbol.
