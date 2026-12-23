@@ -11,15 +11,15 @@ Grupo / Integrantes: [Jorge, Paredes Cañadas][Iván, García Ramos]
  
 EN CASO AFIRMATIVO: 
 - Herramienta(s) usada(s): (ej. ChatGPT, GitHub Copilot) 
+
 	Gemini y Claude
 
 - Uso principal: (ej. solución de errores de sintaxis, dudas de estructuras, 
   planteamiento de la solución, generación de código...) 
+  
 	Dudas de estructuras y ayuda en el planteamiento.
+	Revisión de errores tipográficos.
 
-	
-
-	
  
 Declaración (marca la casilla)
 [X] Confirmamos que el código compila sin errores y hemos leído y respetamos 
