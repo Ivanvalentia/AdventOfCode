@@ -132,7 +132,6 @@ int main(int argc, char* argv[]) {
     ArbolUbicaciones arbol(construir(lineaShovel));
     Punto SHOVEL = arbol.resolver();
 
-    cout << "Nodos del arbol: " << arbol.size() << endl;
     cout << "SHOVEL: " << SHOVEL.x << "," << SHOVEL.y << endl;
 
     return 0;
