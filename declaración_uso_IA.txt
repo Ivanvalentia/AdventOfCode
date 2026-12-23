@@ -13,6 +13,7 @@ EN CASO AFIRMATIVO:
 - Herramienta(s) usada(s): (ej. ChatGPT, GitHub Copilot) 
 
 	Gemini y Claude
+	Github Copilot(Únicamente se ha utilizado para generar el comentario de los "commit" automáticamente al actualizar el README.md y los .txt )
 
 - Uso principal: (ej. solución de errores de sintaxis, dudas de estructuras, 
   planteamiento de la solución, generación de código...) 
